@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Product } from "@/types";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 interface ProductCardProps {

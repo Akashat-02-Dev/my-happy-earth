@@ -29,6 +29,26 @@ const materialTypes = [
   "Burlap"
 ];
 
+function triggerConfetti() {
+  const duration = 3 * 1000;
+  const animationEnd = Date.now() + duration;
+  const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+  const random = (min: number, max: number) => Math.random() * (max - min) + min;
+
+  const interval = setInterval(function() {
+    const timeLeft = animationEnd - Date.now();
+
+    if (timeLeft <= 0) {
+      return clearInterval(interval);
+    }
+
+    const particleCount = 50 * (timeLeft / duration);
+    confetti({ ...defaults, particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } });
+    confetti({ ...defaults, particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } });
+  }, 250);
+}
+
 export default function EnquiryForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -36,36 +56,12 @@ export default function EnquiryForm() {
   const productId = searchParams.get("product");
   const product = productId ? mockProducts.find(p => p.id === productId) : null;
 
-  const { register, handleSubmit, control, formState: { errors }, reset, watch } = useForm<EnquiryFormData>({
+  const { register, handleSubmit, control, formState: { errors }, reset } = useForm<EnquiryFormData>({
     defaultValues: {
       materials: [],
       productId: productId || undefined
     }
   });
-
-  const selectedMaterials = watch("materials") || [];
-
-  // Trigger confetti on success
-  const triggerConfetti = () => {
-    const duration = 3 * 1000;
-    const animationEnd = Date.now() + duration;
-    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
-
-    const random = (min: number, max: number) => Math.random() * (max - min) + min;
-
-    const interval: any = setInterval(function() {
-      const timeLeft = animationEnd - Date.now();
-
-      if (timeLeft <= 0) {
-        return clearInterval(interval);
-      }
-
-      const particleCount = 50 * (timeLeft / duration);
-      confetti({ ...defaults, particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } });
-      confetti({ ...defaults, particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } });
-    }, 250);
-  };
-
   const onSubmit = async (data: EnquiryFormData) => {
     setIsSubmitting(true);
     // Simulate API call / Firebase save
@@ -106,7 +102,7 @@ export default function EnquiryForm() {
     <div className="p-8 md:p-12">
       <div className="mb-10">
         <h3 className="text-3xl font-bold text-text-main mb-3">Start your journey</h3>
-        <p className="text-text-muted text-lg">Tell us about your needs and we'll create a custom solution for you.</p>
+        <p className="text-text-muted text-lg">Tell us about your needs and we’ll create a custom solution for you.</p>
       </div>
 
       {product && (
@@ -130,6 +126,7 @@ export default function EnquiryForm() {
             <input
               id="name"
               type="text"
+              suppressHydrationWarning
               {...register("name", { required: "Name is required" })}
               className={`w-full px-5 py-4 rounded-2xl bg-gray-50 border ${
                 errors.name ? "border-red-300 focus:ring-red-200" : "border-transparent hover:border-gray-200 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10"
@@ -145,6 +142,7 @@ export default function EnquiryForm() {
             <input
               id="company"
               type="text"
+              suppressHydrationWarning
               {...register("company")}
               className="w-full px-5 py-4 rounded-2xl bg-gray-50 border border-transparent hover:border-gray-200 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all duration-300 font-medium"
               placeholder="Eco Corp Ltd."
@@ -157,6 +155,7 @@ export default function EnquiryForm() {
             <input
               id="email"
               type="email"
+              suppressHydrationWarning
               {...register("email", { 
                 required: "Email is required",
                 pattern: {
@@ -178,11 +177,12 @@ export default function EnquiryForm() {
             <input
               id="phone"
               type="tel"
+              suppressHydrationWarning
               {...register("phone", { required: "Phone is required" })}
               className={`w-full px-5 py-4 rounded-2xl bg-gray-50 border ${
                 errors.phone ? "border-red-300 focus:ring-red-200" : "border-transparent hover:border-gray-200 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10"
               } outline-none transition-all duration-300 font-medium`}
-              placeholder="+1 (555) 000-0000"
+              placeholder="+1 (555) 123-4567"
             />
             {errors.phone && <p className="text-sm text-red-500 ml-1">{errors.phone.message}</p>}
           </div>
@@ -191,26 +191,48 @@ export default function EnquiryForm() {
         {/* Material Type */}
         <div className="space-y-4">
           <label className="text-sm font-bold text-text-main ml-1">Material Type (Select multiple)</label>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {materialTypes.map((type) => (
-              <label 
-                key={type}
-                className={`relative flex items-center justify-center px-4 py-3 rounded-xl border cursor-pointer transition-all duration-200 ${
-                  selectedMaterials.includes(type)
-                    ? "bg-primary text-white border-primary shadow-lg shadow-primary/30 transform scale-105 font-bold" 
-                    : "bg-white border-gray-200 text-text-muted hover:border-primary/50 hover:bg-primary/5"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  value={type}
-                  {...register("materials")}
-                  className="sr-only"
-                />
-                <span className="text-sm text-center">{type}</span>
-              </label>
-            ))}
-          </div>
+          <Controller
+            name="materials"
+            control={control}
+            render={({ field }) => {
+              const value = (field.value || []) as string[];
+
+              const toggleMaterial = (type: string) => {
+                if (value.includes(type)) {
+                  field.onChange(value.filter((item) => item !== type));
+                } else {
+                  field.onChange([...value, type]);
+                }
+              };
+
+              return (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {materialTypes.map((type) => {
+                    const isSelected = value.includes(type);
+                    return (
+                      <label
+                        key={type}
+                        className={`relative flex items-center justify-center px-4 py-3 rounded-xl border cursor-pointer transition-all duration-200 ${
+                          isSelected
+                            ? "bg-primary text-white border-primary shadow-lg shadow-primary/30 transform scale-105 font-bold"
+                            : "bg-white border-gray-200 text-text-muted hover:border-primary/50 hover:bg-primary/5"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          value={type}
+                          checked={isSelected}
+                          onChange={() => toggleMaterial(type)}
+                          className="sr-only"
+                        />
+                        <span className="text-sm text-center">{type}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              );
+            }}
+          />
         </div>
 
         {/* Message */}

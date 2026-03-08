@@ -4,7 +4,7 @@ import FAQ from "@/components/contact/FAQ";
 
 export const metadata = {
   title: "Contact Us | My Happy Earth",
-  description: "Get in touch with us. We'd love to hear from you.",
+  description: "Get in touch with us. We’d love to hear from you.",
 };
 
 export default function ContactPage() {
@@ -20,21 +20,21 @@ export default function ContactPage() {
         {/* Header Section */}
         <div className="mb-20 text-center relative">
           <div className="inline-block mb-4 px-4 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm">
-             <span className="text-sm font-semibold text-secondary tracking-wide uppercase">We're here to help</span>
+             <span className="text-sm font-semibold text-secondary tracking-wide uppercase">We’re here to help</span>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold text-text-main mb-6 tracking-tight">
             Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Touch</span>
           </h1>
           <p className="text-xl text-text-muted max-w-2xl mx-auto leading-relaxed">
-            Have questions about our products, sustainability efforts, or just want to say hello? We'd love to hear from you.
+            Have questions about our products, sustainability efforts, or just want to say hello? We’d love to hear from you.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 mb-20 items-start">
           {/* Left Side: Contact Info & FAQ - Spans 5 columns */}
           <div className="lg:col-span-5 space-y-12">
-            <ContactInfo />
             <FAQ />
+            <ContactInfo />
           </div>
 
           {/* Right Side: Contact Form - Spans 7 columns */}
@@ -42,7 +42,7 @@ export default function ContactPage() {
              <div className="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-gray-200/50 border border-gray-100">
                 <div className="mb-8">
                   <h2 className="text-2xl font-bold text-text-main mb-2">Send us a Message</h2>
-                  <p className="text-text-muted">Fill out the form below and we'll get back to you within 24 hours.</p>
+                  <p className="text-text-muted">Fill out the form below and we’ll get back to you within 24 hours.</p>
                 </div>
                 <ContactForm />
              </div>

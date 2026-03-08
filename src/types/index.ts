@@ -15,5 +15,5 @@ export interface Enquiry {
   type: 'general' | 'product_specific';
   productId?: string;
   message: string;
-  timestamp: any; // We'll use Firestore Timestamp type when using it
+  timestamp: unknown; // We'll use Firestore Timestamp type when using it
 }

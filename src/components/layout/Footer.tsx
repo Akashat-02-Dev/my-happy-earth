@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin, Phone, ArrowRight, Leaf, Globe } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin, Phone, ArrowRight, Leaf } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -43,6 +43,7 @@ export default function Footer() {
             <ul className="space-y-4">
               <FooterLink href="/" label="Home" />
               <FooterLink href="/products" label="Our Products" />
+              <FooterLink href="/blogs" label="Our Blogs" />
               <FooterLink href="/about" label="About Us" />
               <FooterLink href="/contact" label="Contact" />
             </ul>
@@ -54,15 +55,21 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-text-muted">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span>123 Green Street, Eco City, Earth 10101</span>
+                <div className="flex flex-col gap-1">
+                  <span>Thornleigh, Sydney, NSW-2120</span>
+                  <span>Holmview, Brisbane, QLD-4207</span>
+                </div>
               </li>
-              <li className="flex items-center gap-3 text-text-muted">
-                <Phone className="w-5 h-5 text-primary shrink-0" />
-                <a href="tel:+15550000000" className="hover:text-primary transition-colors">+1 (555) 000-0000</a>
+              <li className="flex items-start gap-3 text-text-muted">
+                <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-1">
+                  <a href="tel:+61469746076" className="hover:text-primary transition-colors">+61 46 974 6076</a>
+                  <a href="tel:+61481357909" className="hover:text-primary transition-colors">+61 48 135 7909</a>
+                </div>
               </li>
               <li className="flex items-center gap-3 text-text-muted">
                 <Mail className="w-5 h-5 text-primary shrink-0" />
-                <a href="mailto:hello@myhappyearth.com" className="hover:text-primary transition-colors">hello@myhappyearth.com</a>
+                <a href="mailto:hello@myhappyearth.com.au" className="hover:text-primary transition-colors">hello@myhappyearth.com.au</a>
               </li>
             </ul>
           </div>

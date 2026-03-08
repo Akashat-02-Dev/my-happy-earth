@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, MapPin, Phone, ArrowRight, Clock } from "lucide-react";
+import { Mail, MapPin, Phone, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function ContactInfo() {
@@ -36,9 +36,23 @@ export default function ContactInfo() {
             <div className="flex-1">
               <h3 className="text-xl font-bold text-text-main mb-2">Visit Us</h3>
               <p className="text-text-muted mb-4">Come say hello at our office HQ.</p>
-              <address className="text-text-main not-italic font-medium leading-relaxed">
-                123 Eco Street, Green Valley<br />
-                California, 90210
+              <address className="text-text-main not-italic font-medium leading-relaxed flex flex-col gap-2">
+                <a 
+                  href="https://www.google.com/maps/dir/?api=1&destination=Thornleigh,+Sydney,+NSW-2120"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary transition-colors"
+                >
+                  Thornleigh, Sydney, NSW-2120
+                </a>
+                <a 
+                  href="https://www.google.com/maps/dir/?api=1&destination=Holmview,+Brisbane,+QLD-4207"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary transition-colors"
+                >
+                  Holmview, Brisbane, QLD-4207
+                </a>
               </address>
             </div>
           </div>
@@ -53,19 +67,31 @@ export default function ContactInfo() {
             <div className="flex-1">
               <h3 className="text-xl font-bold text-text-main mb-2">Call Us</h3>
               <p className="text-text-muted mb-2">Mon-Fri from 8am to 5pm.</p>
-              <Link 
-                href="tel:+15550000000" 
-                className="inline-flex items-center text-text-main font-bold hover:text-highlight transition-colors"
-              >
-                +1 (555) 000-0000
-              </Link>
+              <div className="flex flex-col gap-1">
+                <Link 
+                  href="tel:+61469746076" 
+                  className="inline-flex items-center text-text-main font-bold hover:text-highlight transition-colors"
+                >
+                  +61 46 974 6076
+                </Link>
+                <Link 
+                  href="tel:+61481357909" 
+                  className="inline-flex items-center text-text-main font-bold hover:text-highlight transition-colors"
+                >
+                  +61 48 135 7909
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Enhanced Map Placeholder */}
-      <div className="w-full h-80 bg-gray-100 rounded-3xl overflow-hidden relative group">
+      <Link 
+        href="https://www.google.com/maps/dir/?api=1&destination=Thornleigh,+Sydney,+NSW-2120"
+        target="_blank"
+        className="block w-full h-80 bg-gray-100 rounded-3xl overflow-hidden relative group cursor-pointer"
+      >
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-60 grayscale group-hover:grayscale-0 transition-all duration-500" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
         <div className="absolute bottom-8 left-8 text-white">
@@ -80,7 +106,7 @@ export default function ContactInfo() {
               <MapPin className="w-8 h-8 text-primary" />
            </div>
         </div>
-      </div>
+      </Link>
     </div>
   );
 }

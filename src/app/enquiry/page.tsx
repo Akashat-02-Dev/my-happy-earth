@@ -19,10 +19,10 @@ export default function EnquiryPage() {
              <span className="text-sm font-semibold text-primary tracking-wide uppercase">Partner With Us</span>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold text-text-main mb-6 tracking-tight leading-tight">
-            Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-green-600">Green</span> Together
+            Let’s Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-green-600">Green</span> Together
           </h1>
           <p className="text-xl text-text-muted max-w-2xl mx-auto leading-relaxed">
-            Ready to make a difference? Whether you need a bulk order or a custom sustainable solution, we're here to help you succeed responsibly.
+            Ready to make a difference? Whether you need a bulk order or a custom sustainable solution, we’re here to help you succeed responsibly.
           </p>
         </div>
 

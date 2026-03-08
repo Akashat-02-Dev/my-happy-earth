@@ -41,7 +41,7 @@ export default function ContactForm() {
         </div>
         <h4 className="text-2xl font-bold text-text-main mb-3">Message Sent Successfully!</h4>
         <p className="text-text-muted text-lg max-w-xs mx-auto">
-          Thanks for reaching out. We'll get back to you within 24 hours.
+          Thanks for reaching out. We’ll get back to you within 24 hours.
         </p>
         <button 
           onClick={() => setIsSuccess(false)}
@@ -85,6 +85,7 @@ export default function ContactForm() {
             <input
               id="name"
               type="text"
+              suppressHydrationWarning
               {...register("name", { required: "Name is required" })}
               onFocus={() => setFocusedField("name")}
               onBlur={() => setFocusedField(null)}
@@ -104,6 +105,7 @@ export default function ContactForm() {
             <input
               id="email"
               type="email"
+              suppressHydrationWarning
               {...register("email", { 
                 required: "Email is required",
                 pattern: {
@@ -130,6 +132,7 @@ export default function ContactForm() {
           <input
             id="subject"
             type="text"
+            suppressHydrationWarning
             {...register("subject", { required: "Subject is required" })}
             onFocus={() => setFocusedField("subject")}
             onBlur={() => setFocusedField(null)}
@@ -155,6 +158,7 @@ export default function ContactForm() {
           <textarea
             id="message"
             rows={5}
+            suppressHydrationWarning
             {...register("message", { required: "Message is required" })}
             onFocus={() => setFocusedField("message")}
             onBlur={() => setFocusedField(null)}

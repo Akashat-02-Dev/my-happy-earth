@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Leaf, ChevronRight } from "lucide-react";
+import { Menu, X, Leaf, ChevronRight, Palette } from "lucide-react";
+import PantoneModal from "@/components/common/PantoneModal";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isColorModalOpen, setIsColorModalOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -19,14 +21,10 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu when route changes
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
-
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Products", href: "/products" },
+    { name: "Blogs", href: "/blogs" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -74,6 +72,15 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            
+            {/* Color Picker Button */}
+            <button
+              onClick={() => setIsColorModalOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-text-main hover:text-primary hover:bg-primary/5 transition-all font-medium text-sm border border-transparent hover:border-primary/10"
+            >
+              <Palette className="w-4 h-4" />
+              <span>Colors</span>
+            </button>
           </div>
 
           <div className="hidden md:flex items-center">
@@ -99,6 +106,11 @@ export default function Navbar() {
         </div>
       </motion.nav>
 
+      <PantoneModal 
+        isOpen={isColorModalOpen} 
+        onClose={() => setIsColorModalOpen(false)} 
+      />
+
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
@@ -122,11 +134,26 @@ export default function Navbar() {
                     className={`text-2xl font-bold block py-2 ${
                       pathname === link.href ? "text-primary" : "text-text-main"
                     }`}
+                    onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.name}
                   </Link>
                 </motion.div>
               ))}
+              
+              <motion.button
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.25 }}
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  setIsColorModalOpen(true);
+                }}
+                className="text-2xl font-bold block py-2 text-text-main text-left flex items-center gap-3"
+              >
+                Colors <Palette className="w-6 h-6 text-primary" />
+              </motion.button>
+
               <motion.div
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}

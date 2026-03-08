@@ -7,12 +7,15 @@
   --color-background: #F5F5F7;
   --color-text-main: #1D1D1F;
   --color-text-muted: #86868B;
-  --font-sans: var(--font-inter);
+  --font-sans: "Inter", sans-serif;
 }
 
 /* Custom utilities */
 .glass {
-  @apply backdrop-blur-md bg-white/70 border border-white/20 shadow-sm;
+  backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
 }
 
 /* Smooth scrolling */
